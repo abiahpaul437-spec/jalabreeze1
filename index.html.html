@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JaLaBreeze Weight Loss Calculator</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&display=swap');
+
+    :root {
+      --bg-dark: linear-gradient(180deg, #021b17 0%, #042d27 100%);
+      --bg-light: linear-gradient(180deg, #e8fff7 0%, #dfffe6 100%);
+      --text-dark: #e8fff7;
+      --text-light: #01211b;
+      --accent: #20e7bd;
+      --highlight: #feffa4;
+      --input-bg-dark: #0a2e29;
+      --input-bg-light: #ffffff;
+      --input-border-dark: #2e524b;
+      --input-border-light: #a3d4c5;
+      --bottle-bg-dark: #062822;
+      --bottle-bg-light: #cde6db;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-dark);
+      padding: 20px;
+      max-width: 500px;
+      margin: auto;
+      transition: all 0.4s ease;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    header img {
+      width: 140px;
+      height: auto;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 10px var(--accent));
+      transition: all 0.4s ease;
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--accent);
+      margin-bottom: 20px;
+      text-shadow: 0 0 8px rgba(32,231,189,0.4);
+      transition: all 0.4s ease;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: 600;
+      color: var(--highlight);
+      transition: all 0.4s ease;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border: 1px solid var(--input-border-dark);
+      border-radius: 8px;
+      font-size: 15px;
+      background-color: var(--input-bg-dark);
+      color: var(--text-dark);
+      outline: none;
+      transition: all 0.3s;
+    }
+
+    select:focus, input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 6px rgba(32,231,189,0.5);
+    }
+
+    button, #modeToggle {
+      margin-top: 25px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--highlight));
+      color: var(--text-light);
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover, #modeToggle:hover {
+      transform: scale(1.03);
+      filter: brightness(1.1);
+    }
+
+    #result {
+      display: none;
+      background: rgba(255,255,255,0.05);
+      margin-top: 25px;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      text-align: center;
+      animation: fadeIn 0.6s ease-in;
+      backdrop-filter: blur(5px);
+      transition: all 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bottle-bar {
+      margin-top: 15px;
+      width: 100%;
+      height: 60px;
+      background: var(--bottle-bg-dark);
+      border-radius: 50px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 0 8px rgba(0,0,0,0.5);
+      transition: all 0.4s ease;
+    }
+
+    .bottle-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--highlight));
+      border-radius: 50px;
+      transition: width 0.8s ease;
+      box-shadow: 0 0 12px rgba(32,231,189,0.6);
+    }
+
+    .bottle-label {
+      position: absolute;
+      top: 18px;
+      width: 100%;
+      font-weight: bold;
+      font-size: 18px;
+      color: var(--highlight);
+      text-shadow: 0 0 4px rgba(0,0,0,0.8);
+      transition: all 0.4s ease;
+    }
+
+    #result p {
+      margin: 10px 0;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: #a3d4c5;
+      margin-top: 25px;
+      transition: all 0.4s ease;
+    }
+
+    /* Light mode styles */
+    body.light-mode {
+      background: var(--bg-light);
+      color: var(--text-light);
+    }
+
+    body.light-mode header img {
+      filter: drop-shadow(0 0 10px var(--accent));
+    }
+
+    body.light-mode h2 {
+      text-shadow: 0 0 8px rgba(32,231,189,0.2);
+    }
+
+    body.light-mode label {
+      color: var(--accent);
+    }
+
+    body.light-mode select, body.light-mode input {
+      background-color: var(--input-bg-light);
+      color: var(--text-light);
+      border: 1px solid var(--input-border-light);
+    }
+
+    body.light-mode #result {
+      background: rgba(0,0,0,0.05);
+      color: var(--text-light);
+    }
+
+    body.light-mode .bottle-bar {
+      background: var(--bottle-bg-light);
+    }
+
+    body.light-mode .bottle-label {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="C:\Users\abiah\OneDrive\Documents\MOB PROJECT WEB\WhatsApp Image 2025-11-04 at 21.28.34_1d8e2da5 logo2.jpg" alt="JaLaBreeze Logo" />
+  </header>
+
+  <h2>🌙 JaLaBreeze Weight Loss Calculator</h2>
+
+  <!-- Dark/Light Mode Toggle -->
+  <button id="modeToggle">Toggle Light/Dark Mode</button>
+
+  <form id="calcForm">
+    <label for="age">Age:</label>
+    <input type="number" id="age" min="10" max="100" placeholder="Enter your age" required />
+
+    <label for="height">Height (cm):</label>
+    <input type="number" id="height" placeholder="e.g. 170" required />
+
+    <label for="weight">Weight (kg):</label>
+    <input type="number" id="weight" placeholder="e.g. 70" required />
+
+    <label for="activity">Activity Level:</label>
+    <select id="activity" required>
+      <option value="">-- Select --</option>
+      <option value="1.2">Sedentary (little exercise)</option>
+      <option value="1.375">Lightly active (1–2 days/week)</option>
+      <option value="1.55">Moderately active (3–5 days/week)</option>
+      <option value="1.725">Very active (6–7 days/week)</option>
+    </select>
+
+    <label for="goal">Goal Pace:</label>
+    <select id="goal" required>
+      <option value="">-- Select --</option>
+      <option value="slow">Slow & Steady (0.5 lb/week)</option>
+      <option value="moderate">Moderate (1 lb/week)</option>
+      <option value="fast">Faster (1.5–2 lb/week)</option>
+    </select>
+
+    <button type="submit">Calculate My Plan</button>
+  </form>
+
+  <div id="result">
+    <h3>💧 Your Personalized JaLaBreeze Plan</h3>
+    <p id="maintenance"></p>
+    <p id="target"></p>
+
+    <div class="bottle-bar">
+      <div class="bottle-fill" id="bottleFill"></div>
+      <div class="bottle-label" id="bottleLabel">0 Drinks</div>
+    </div>
+
+    <p id="drinkText"></p>
+    <p style="font-size:13px; color:#a3d4c5;">
+      *Based on a 500ml Watermelon Excursion (240 kcal). Adjust portions as needed.
+    </p>
+  </div>
+
+  <footer>© 2025 JaLaBreeze • Too Cool to Handle, Too Hot to Miss</footer>
+
+  <script>
+    // Dark/Light Mode Toggle
+    const modeBtn = document.getElementById("modeToggle");
+    modeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("light-mode");
+    });
+
+    // Calculator
+    document.getElementById("calcForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const age = parseFloat(document.getElementById("age").value);
+      const height = parseFloat(document.getElementById("height").value);
+      const weight = parseFloat(document.getElementById("weight").value);
+      const activity = parseFloat(document.getElementById("activity").value);
+      const goal = document.getElementById("goal").value;
+
+      // Mifflin-St Jeor formula (male by default)
+      const BMR = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+      const maintenance = BMR * activity;
+
+      let deficit;
+      if (goal === "slow") deficit = 250;
+      else if (goal === "moderate") deficit = 500;
+      else deficit = 750;
+
+      const target = maintenance - deficit;
+      const drinkCalories = 240;
+      const drinks = Math.max(0, (target / drinkCalories).toFixed(1));
+      const fillPercent = Math.min((drinks / 5) * 100, 100);
+
+      document.getElementById("result").style.display = "block";
+      document.getElementById("maintenance").innerHTML = `<strong>Maintenance Calories:</strong> ${maintenance.toFixed(0)} kcal/day`;
+      document.getElementById("target").innerHTML = `<strong>Weight Loss Target:</strong> ${target.toFixed(0)} kcal/day`;
+      document.getElementById("drinkText").innerHTML = `You can enjoy up to <strong>${drinks}</strong> bottles of <em>JaLaBreeze Watermelon Excursion</em> per day while staying on track.`;
+
+      document.getElementById("bottleFill").style.width = fillPercent + "%";
+      document.getElementById("bottleLabel").textContent = `${drinks} Drink${drinks != 1 ? "s" : ""}`;
+    });
+  </script>
+</body>
+</html>
